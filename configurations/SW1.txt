@@ -1,0 +1,32 @@
+! Extrait reconstitué — état cible du TP
+! Comptes locaux, enable secret et clés RSA à configurer séparément
+hostname SW1
+interface Vlan1
+ ip address 192.168.10.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.10.254
+ip domain-name alpina.local
+ip ssh version 2
+access-list 10 permit host 192.168.10.10
+access-list 10 deny any
+line console 0
+ login local
+exit
+line vty 0 15
+ login local
+ transport input ssh
+ access-class 10 in
+ exec-timeout 5 0
+exit
+spanning-tree vlan 1 priority 4096
+spanning-tree mode rapid-pvst
+interface range FastEthernet0/22-23
+ no shutdown
+ channel-group 1 mode active
+exit
+interface FastEthernet0/24
+ no shutdown
+exit
+! Les ports Fa0/1 et Fa0/2 sont utilisés ; Fa0/3 a été libéré après déplacement de PC1.
+! Vérifier les ports réellement inutilisés avant shutdown.

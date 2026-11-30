@@ -1,0 +1,5 @@
+! Extrait reconstitué — adressage
+hostname R1
+interface GigabitEthernet0/0
+ ip address 192.168.10.254 255.255.255.0
+ no shutdown

@@ -1,0 +1,7 @@
+! Extrait reconstitué
+hostname SW2
+spanning-tree mode rapid-pvst
+interface range FastEthernet0/22-23
+ no shutdown
+ channel-group 1 mode active
+exit
