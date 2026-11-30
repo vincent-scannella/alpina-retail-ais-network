@@ -29,7 +29,13 @@ Projet réalisé en environnement simulé, dans la continuité de mon [laboratoi
 - Agrégation LACP : `Po1(SU)` et deux ports `(P)` avant panne.
 - Résilience LACP : `Po1(SU)` reste opérationnel après la perte de Fa0/23 ; Fa0/22 reste intégré `(P)`.
 
-Les 14 captures originales ont été sélectionnées et sont à joindre dans le dossier `captures/`. Les références aux images dans la documentation seront actives après leur import.
+Les 14 captures originales sont disponibles dans le [dossier des captures](captures/README.md) et intégrées aux procédures techniques.
+
+### Exemple de validation : perte d'un lien LACP
+
+![Port-channel opérationnel malgré la perte du port Fa0/23](captures/14-lacp-lien-hors-service.png)
+
+Le port-channel reste en service (`SU`) ; Fa0/22 est intégré (`P`) et Fa0/23 est hors service (`D`).
 
 ## Documentation
 
